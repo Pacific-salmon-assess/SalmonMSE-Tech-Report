@@ -4,27 +4,39 @@ salmonMSE is a stochastic decision-support tool for Pacific salmon focusing on s
 salmonMSE can be used for risk-based analyses to evaluate the performance, prioritize management actions and identify trade-offs towards achieving biological and harvest objectives. 
 The goal of salmonMSE is to facilitate the implementation of management strategy evaluation (MSE), a framework for simulating and evaluating the outcomes of management procedures, within the stock assessment process for Pacific salmon species.
 
+<!--CW:  -->
+
 salmonMSE is a generalizable tool applicable across salmon species and populations, and expands upon previous simulation tools such as samSim [@holt2020] and AHA [@hsrg2020].
 These tools project a simulated population over successive generations to obtain the long-term equilibrium properties of the state dynamics.
 To accommodate more complex life histories, salmonMSE is age-structured which is useful for salmon that usually have returns comprising multiple brood-years.
-salmonMSE also explicitly models juvenile mortality in freshwater and marine life stage, where this information is available.
+salmonMSE can also explicitly models juvenile mortality in freshwater and marine life stage, where this information is available.
 Importantly, salmonMSE was developed to comprehensively support evaluation of harvest policies, hatchery enhancement programs, and changes in early freshwater survival, e.g., due to habitat modifications, simultaneously.
 Finally, stochasticity can be incorporated in the model to evaluate outcomes across uncertain parameters.
 
+<!--CW: suggest replacings ``Finally, stochasticity can be incorporated in the model to evaluate outcomes across uncertain parameters.`` with
+``Finally, stochasticity can be incorporated in most aspects of the model, which supports the evaluation of outcomes across uncertain parameters.''
+
+  -->
+
+
 A typical application is not likely to use all available features in salmonMSE.
 In general, its flexibility is intended to encapsulate a gradient of simple to more complex models as data availability to inform parameters allows.
+
+<!--CW: : suggest replacing with ``In general, its flexibility is intended to encapsulate a gradient of simple to more complex models, across adiverse range of salmon life histories and data availability.''-->
 
 salmonMSE can be used to address questions such as:
 
 - How does a change in hatchery release strategy impact harvest and conservation objectives?
 - How does a candidate broodtake rule impact the ability to achieve PNI and conservation objectives?
 - How do changes in environmental drivers impact ability to rebuild populations?
-- How do mark-selective fisheries impact harvest and conservation objectives?
+- How do mark-selective fisheries impact harvest and conservation objectives? <!-- cw: add hatchery? ``How do mark-selective fisheries impact hatchey, harvest and conservation objectives?'' -->
 - What combination of fishery exploitation rates and hatchery production targets meets spawner abundance objectives?
 
-This document is intended to be a summary of the age-structured projection model in salmonMSE.
+This document is intended to be a summary of the age-structured projection model in salmonMSE. 
+We include the basic model structure in the main body of text and describe options for modeling more complex dynamics in the appendices. <!--CW added this -->
 The equations are described in the following order:
-<!--CH comment: given that we generally think about salmon abundances starting with spawner abundance as these are foundational data, can we start there?  Initially the model was initiated from historical juvenile abundances, but I think it was revised so that it could be initiated with spawners instead, correct Quang?-->
+<!--CH comment: given that we generally think about salmon abundances starting with spawner abundance as these are foundational data, can we start there?  Initially the model was initiated from historical juvenile abundances, but I think it was revised so that it could be initiated with spawners instead, correct Quang?
+CW: agreed-->
 - Juvenile marine abundance in the beginning of the annual time step, followed by preterminal fishing
 - Maturation and recruitment of the mature component of the population, followed by terminal fishing
 - Escapement from marine fisheries to the in-river return, where there is broodtake for hatchery programs and further in-river removals
@@ -34,9 +46,10 @@ The equations are described in the following order:
 
 A glossary of important state variables is provided in Table \@ref(tab:glossary). 
 
-Appendices describe various modifications to the system dynamics, including mark-selective fishing (Appendix \@ref(app:msf)), fitness impacts on juvenile survival from genetic drift due to selection against hatchery traits in the natural environment (Appendix \@ref(app:fitness)), and multi-population models (Appendix \@ref(app:multi)).
-Appendix \@ref(app:simple-model) describes the biological parameters needed for a simple spawner and recruit model.
 
+Appendices describe additional features of salmonMSE in more detail, these represent more complex system dynamics, including mark-selective fishing (Appendix \@ref(app:msf)), fitness impacts on juvenile survival from genetic drift due to selection against hatchery traits in the natural environment (Appendix \@ref(app:fitness)), and multi-population models (Appendix \@ref(app:multi)).
+Appendix \@ref(app:simple-model) describes the biological parameters needed for a simple spawner and recruit model. <!-- are these the minimum requirement for runningthe model? Should we say so? i.e. ``Appendix \@ref(app:simple-model) describes the minimum biological parameters needed to populate the model with a simple spawner and recruit dynamic''.--> 
+<!--CW edited the paragraphabove slightly, original said modifications, which seemed off when this is the first salmonMSE report.-->
 # MODEL OVERVIEW
 
 The equations are presented for salmonMSE version 3.1.0.
@@ -44,7 +57,7 @@ The corresponding R code is available on Github at [https://github.com/Blue-Matt
 `salmonMSE()` is the user-facing function that executes the projection and calls internal functions that implement different components of the simulation (Table \@ref(tab:equation-table)).
 
 The projection tool uses an operating model to simulate population trajectories and outcomes of management procedures, while incorporating feedback between the two at each timestep (Figure \@ref(fig:overview)). 
-The operating model may be parameterized with data and outputs from historical modelling, or values drawn from expert knowledge or literature sources.
+The operating model may be parameterized with data and outputs from historical modelling, or values drawn from expert knowledge or literature sources.<!--CW: From ``modelling outputs'' instead of ``historical modelling?'' -->
 The operating model is defined by five components, outlined below: biological, habitat, hatchery, harvest and historical, used to initiate the model.
 Outcomes can be summarized with a range of probabilistic performance metrics, such as the probability of exceeding spawner abundance benchmarks or reference points or PNI (proportionate natural influence) thresholds.
 salmonMSE can be of particular interest for modelling multiple populations that co-mingle in mixed-stock fisheries, or interact via straying. 
@@ -68,7 +81,7 @@ The habitat component contains freshwater survival parameters, used to model the
 Specifying the parameters here allows the user to partition density-dependence in freshwater across the transitions between the spawner, egg, fry and smolt life stages.
 Productivity and capacity parameters can be defined for either Beverton-Holt or hockey-stick relationships.
 Competition between hatchery releases and natural-origin fish can be modelled as well (see hatchery section below).
-Alternatively, freshwater survival survival can be modelled as random deviations independent of density.
+Alternatively, freshwater  survival can be modelled as random deviations independent of density.
 
 ## Hatchery
 
@@ -120,7 +133,9 @@ The simulation of the projection model is run with a call to the `salmonMSE()` f
 ```{r, eval=FALSE, echo=TRUE}
 SMSE <- salmonMSE(SOM)
 ```
-
+<!-- CW: the code above did not run for me. Do we need to do something else to pre populate it with default values?
+:Error in check_numeric(Bio, "maxage") : Need Bio@maxage (numeric)
+ -->
 The output is another S4 object of class `SMSE` that reports the results of the projection.
 The contents of any S4 object can be assigned or extracted with the "@" symbol.
 The below code chunk assigns the `kappa` slot containing the productivity parameter within the `Bio` object, and extracts the `NOS` slot from the `SMSE` object containing the projected time-series of natural-origin spawners:
