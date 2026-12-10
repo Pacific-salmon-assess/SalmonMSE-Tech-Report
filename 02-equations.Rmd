@@ -604,7 +604,7 @@ Equations \@ref(eq:pHOS)--\@ref(eq:pNOB) are weighted by age class fecundity, ac
 
 ## Wild salmon
 
-With single brood-year returns, the proportion of wild salmon, natural-origin spawners whose parents were also natural spawners, has been calculated as
+For a brood-year return, the proportion of wild salmon, natural-origin spawners whose parents were also natural spawners, has been calculated as
 
 \begin{equation}
 \textrm{pWILD}_g = (1 - \textrm{pHOS}_g) \times \dfrac{(1 - \textrm{pHOS}_{g-1})^2}{(1 - \textrm{pHOS}_{g-1})^2 + 2 \gamma \times \textrm{pHOS}_{g-1}(1 - \textrm{pHOS}_{g-1}) + \gamma^2 \textrm{pHOS}_{g-1}^2} (\#eq:pWild)
@@ -635,7 +635,7 @@ In equations \@ref(eq:pWildNO) and \@ref(eq:pWildHO), <!--CH I think this should
 For each age $a$, the first ratio is the probability of finding a natural-origin spawner in year $y$.
 The second ratio is the probability of mating success from two parental natural-origin spawners in year $y-a$ using a Punnett square, assuming non-assortative mating across age and origin.
 The summation across dummy age variable $a'$ calculates the total proportion of spawners in a given year.
-
+<!-- CW:  what is the a' range? I think it would be worth explaining that it  -->
 ## PNI
 
 PNI (proportionate natural influence) is an approximation of the rate of gene flow from the hatchery to the natural environment, calculated for the progeny in year $y+1$ from the parental composition of year $y$:
@@ -645,7 +645,7 @@ PNI (proportionate natural influence) is an approximation of the rate of gene fl
  (\#eq:PNI)
 \end{equation}
 
-Generally, a combination of minimizing hatchery releases, increasing natural broodtake, and reducing the number hatchery origin spawners maintains high PNI, i.e., low rate of gene flow from the hatchery to natural environment.
+Generally, a combination of minimizing hatchery releases, increasing natural broodtake, and reducing the number hatchery origin spawners maintains high PNI, i.e., low rate of gene flow from the hatchery to natural environment. <!-- can we briefly define \textrm{pHOSeff}_y --> 
 
 If there are no natural-origin brood, e.g., brood is imported or there are only strays, then PNI is calculated with equation 6 of @withler2018:
 
@@ -655,5 +655,5 @@ If there are no natural-origin brood, e.g., brood is imported or there are only 
 \end{equation}
 
 where $h$ and $\omega$ are defined in Appendix \@ref(app:fitness).
-
+<!--CW: can we provide a short description of h and onmega here and saythat these variables are described in detail in the appendix? I hate a cliffhanger --> 
 \newpage
