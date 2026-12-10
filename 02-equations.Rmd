@@ -182,20 +182,23 @@ From here, there are two ways to specify how natural-origin brood (NOB) and hatc
 These parameters roughly follow the settings used in AHA [@hsrg2020].
 2. Custom brood function that allows user to write an algorithm that calculates brood from the return. The code ensures target releases are not exceeded.
 
+
 _Parameterization 1: Parameteric brood calculation_
 
 Two parameters control NOB and HOB.
 First, the target proportion of natural-origin fish in the broodstock ($p^\textrm{NOB}_\textrm{target}$) is specified. 
 To minimize genetic adaptation of the natural spawning population to the hatchery environment, it may be desirable to maintain a high proportion of natural-origin broodtake.
 
-This target can be achieved if the mark rate is one (all hatchery-origin fish can be identified in the in-river return). 
+The target $p^\textrm{NOB}_\textrm{target}$ can be achieved if the mark rate is one (all hatchery-origin fish  is marked and can be identified in the in-river return). 
 If the mark rate is not 1, then $p^\textrm{NOB}_\textrm{target}$ is the target proportion of unmarked fish in the broodtake. Consequently, the realized $p^\textrm{NOB}$ is lower as some unmarked fish are hatchery-origin.
-The target also may not be met when returns are low because brood is taken until the release target is achieved.
+The target also may not be met when returns are low because brood is taken until the release target is achieved. <!--CW: I need a bit more hand holding here. the $p^\textrm{NOB}_\textrm{target}$ will not be met when returns are low, because the additional brood will rely on hatchery - origin brood until we can produce enough eggs to achieve the release target? It's the first time that the release target word appears here and I think it would be good to explain it more. e.g. ``... taken until enough eggs are collected to produce the release target..'' 
+If this is correct, I think we need to add the explanation to the sentence. And also add that thsis is a result of the way this portion of the code is built, not something hatcheries have to do. 
+-->
 
 The second parameter is $p^\textrm{NOB}_\textrm{max}$, the maximum allowable proportion of the natural-origin return to be used as broodtake. 
 This value is never exceeded.
 
-From these constraints, the broodtake (non-selective with respect to age) is back-calculated from target egg production based on brood fecundity and hatchery survival of broodstock.
+From these constraints, the broodtake (non-selective with respect to age) is back-calculated from target egg production based on brood fecundity and hatchery survival of broodstock. <!-- CW:We mean survival from egg to release? I don;t think the broodstock (the spawnng fish) ever survive -->
 
 Natural-origin brood is taken from some proportion $p^\textrm{broodtake,unmarked}$ of fish in passage to spawning grounds:
 
@@ -203,7 +206,7 @@ Natural-origin brood is taken from some proportion $p^\textrm{broodtake,unmarked
 \textrm{NOB}_{y,a} = p^\textrm{broodtake,unmarked}_y \times E^\textrm{NO,avail}_{y,a} (\#eq:NOB)
 \end{equation}
 
-where $E^\textrm{NO,avail}_{y,a} = E^\textrm{NO}_{y,a}\times s_\textrm{enroute} \times p^\textrm{esc}_\textrm{max}$ <!--CH: I suggsest making this a stand alone equation with a number, like E_HO_avail below--> is a subset of the natural-origin escapement reduced by en-route mortality (with survival $s_\textrm{enroute}$) and limited by $p^\textrm{esc}_\textrm{max}$. <!--CH I dont think pesc_max is defined yet?-->
+where $E^\textrm{NO,avail}_{y,a} = E^\textrm{NO}_{y,a}\times s_\textrm{enroute} \times p^\textrm{esc}_\textrm{max}$ <!--CH: I suggsest making this a stand alone equation with a number, like E_HO_avail below ; CW: agree and also add some text explaining the two variables. --> is a subset of the natural-origin escapement reduced by en-route mortality (with survival $s_\textrm{enroute}$) and limited by $p^\textrm{esc}_\textrm{max}$. <!--CH I dont think pesc_max is defined yet?-->
 
 Hatchery-origin brood could be taken in two ways, either:
 
@@ -224,6 +227,7 @@ E^\textrm{HO,avail}_{y,a} = E^\textrm{HO}_{y,a} \times s_\textrm{enroute} \times
 The mark rate $m$ is used to identify marked and unmarked hatchery-origin brood.
 
 2. From fish "returning to the hatchery", e.g., through swim-in facilities or removal from spawning grounds:
+<!--CW: doe we need the quotation marks here?-->
 
 Equations \@ref(eq:HOBunmarked) and \@ref(eq:HOBmarked) are used, but available escapement is defined as: 
 
@@ -233,16 +237,16 @@ E^\textrm{HO,avail}_{y,a} = p^\textrm{hatchery} \times E^\textrm{HO}_{y,a} \time
 \end{equation}
 
 Some fraction ($p^\textrm{hatchery}$) of the available hatchery-origin escapement returned to the hatchery $p^\textrm{hatchery}$, and a subset is used for brood.
-
+<!--CW: I don't understand this sentence, also is the s_\textrm{enroute} the same as the one for natural origin fish?  -->
 In either scenario for hatchery-origin brood, imported brood and strays may also be used:
-
+<!--CW: I think that maybe we need to define imported and strays here, I am not exactly sure what these are. E.g. what is the difference between strays and hatchery origin fish in spawining grounds? Is it that strays are form other stocks?-->
 \begin{align}
 \textrm{Brood}^\textrm{import}_{y,a} = p^\textrm{broodtake,marked}_y \sum_a \textrm{Brood}^\textrm{avail,import}_a (\#eq:BroodtakeImport)\\
 \textrm{HOB}^\textrm{stray}_{y,a} = p^\textrm{broodtake,unmarked}_y \times \textrm{Stray}_{y,a} \times s_\textrm{enroute} \times p^\textrm{esc}_\textrm{max} (\#eq:BroodtakeImportStray)
 \end{align}
 
 Annual strays and imported available brood are specified by the user.
-In multi-population models, annual strays can be a state variable derived by stray rates and hatchery production in other systems (Appendix \@ref(app:multi)).
+In multi-population models, annual strays can be a state variable derived by stray rates and hatchery production in other systems (Appendix \@ref(app:multi)). <!-- CW: I am not sure I understand what a state variable is in a simulation context, or is this referring to the conditioning model?--> 
 
 The proportions $p^\textrm{broodtake,unmarked}_y$ and $p^\textrm{broodtake,marked}_y$ specify the proportion of unmarked and marked fish used as brood.
 They are solved annually to satisfy the following conditions:
@@ -254,6 +258,13 @@ They are solved annually to satisfy the following conditions:
   \textrm{Egg}_\textrm{y}^\textrm{NOB} + \textrm{Egg}_\textrm{y}^\textrm{HOB} + \textrm{Egg}_\textrm{y}^\textrm{import} + \textrm{Egg}^\textrm{stray}_y = \textrm{Egg}_\textrm{broodtake} (\#eq:pBroodtake4)
 \end{align}
 
+<!-- CW: I think it would be good to write these conditions in english below, so that people can readily interprest what these conditions are. i.e. (correct as needed)
+- the target p^\textrm{NOB}_\textrm{target} is achieved, assuming that all unmarked fish are natural origin.  
+- the proportion of the marked broodtake is gretare than zero (or greater or equal?) and less or equal to one.
+- the proportion of the marked broodtake is gretare than zero (or greater or equal?) and less or equal to $p^\textrm{NOB}_\textrm{max}$.
+- the sum of eggs from all source is equal to the  total number of eggs extracted from the broodtake
+
+-->
 Annual egg production can fail to reach the target if there is insufficient unmarked escapement and $p^\textrm{broodtake,unmarked}_y = p^\textrm{NOB}_\textrm{max}$. 
 In this case, the remaining deficit in egg production is met by increasing HOB (the realized $p^\textrm{NOB}$ can be lower than the target).
 
@@ -281,12 +292,14 @@ m
 
 In contrast to Parameterization 1, the custom function allows the user to specify age-selective brood rules.
 The code also reduces brood to ensure the release target is not exceeded.
-
+<!--CW: there are options right? but the user would have to code thatfthemselves, correct? I wonder if there is value of insertinga coding chunk here with the implementation of a custom brood function? I's also change the text above to could: In contrast to Parameterization 1, the custom function allows the user to specify specific strategies, such as age-selective brood rules or a reduction of brood  ensure the release target is not exceeded. (see example below - if chunk is added)
+-->
 ## In-river removals
 <!--CH: remove s_enroute from this section-->
 After brood, further removals, e.g. as part of an in-river fishery or to manage natural spawning, are possible.
 The in-river catch (IRC) of natural-origin fish is:
 <!--CH: please mention in the code that p^IRC,NO is premove_NOS in the code, and p^IRC,HO is premove_HOS.-->
+
 
 \begin{equation}
 \textrm{IRC}^\textrm{NO}_{y,a} = p^\textrm{IRC,NO}_y (E^\textrm{NO}_{y,a} \times s_\textrm{enroute} - \textrm{NOB}_{y,a}) (\#eq:IRC-NO)
@@ -299,6 +312,8 @@ p^\textrm{IRC,NO}_y = h_1(E^\textrm{NO}_{y,a}, E^\textrm{HO}_{y,a}, m) (\#eq:pIR
 \end{equation}
 
 If HOB are collected from fish on the way to spawning grounds, then:
+<!--CW: and before IRC? suggest:
+If HOB are collected from fish on the way to spawning grounds but before IRC, then:-->
 
 \begin{equation}
 \textrm{IRC}^\textrm{HO}_{y,a} = p^\textrm{IRC,HO}_y \times m (E^\textrm{HO}_{y,a} \times s_\textrm{enroute} - \textrm{HOB}_{y,a}) (\#eq:IRC-HO1)
@@ -311,6 +326,8 @@ If HOB are collected from fish returning to the hatchery, then the hatchery-orig
 \end{equation}
 
 The proportion removed $p^\textrm{IRC,HO}_y$ is either constant or a user-specified function $h_2$ of abundance and mark rate $m$:
+
+<!--CW: maybe code chunks are out of scope for this report, but if possible, I suggest providing example of custom functions here,this would also illustrate why a custom function would be required , here it could be that there is a weir to remove marked fish as a measure of PNI-->
 
 \begin{equation}
 p^\textrm{IRC,HO}_y = h_2(E^\textrm{NO}_{y,a}, E^\textrm{HO}_{y,a}, m) (\#eq:pIRC-HO)
@@ -349,7 +366,9 @@ We consider natural production in the absence of fitness effects arising from ha
 Modified equations accounting for fitness are described in Appendix \@ref(app:fitness).
 
 The outmigrating juveniles of the next generation is predicted from the spawners from the previous year.
-Two parameterizations are possible: (1) a single density-dependent spawner-recruit relationship (SRR) is used model egg-juvenile survival, or (2) a series of density-dependent functions models survival at intermittent freshwater life stages.
+Two parameterizations are possible: (1) a single density-dependent spawner-recruit relationship (SRR) is used to model egg-juvenile survival, or (2) a series of density-dependent functions models survival at intermittent freshwater life stages.
+
+<!--CW: Am I mis rememberingthat weused to have a version without density dependence? Was that replaced by the current functions?-->
 
 _Parameterization 1: Juvenile production from single spawner-recruit relationship_
 
@@ -363,9 +382,10 @@ Egg production is calculated as
 \end{align}
 
 where $\textrm{HOS}_{\textrm{eff}} = \gamma \times \textrm{HOS}$, $p^\textrm{female}$ is the proportion female, $\textrm{Fec}$ is fecundity, $\gamma$ is reduced reproductive success of HOS relative to NOS, and superscripts denote the parentage of the progeny.
+<!-- CW: there is no gammain the equation above -->
 
-The smolt production is interpreted as the age-1 abundance in the following year $y+1$. <!--CH: can we add a sentence about how equations work if smolt production occurs in year 2 instaed of year 1?-->
-If the smolt production is calculated from the Ricker spawner-recruit relationship, effectively over the entire freshwater life stage:
+The smolt production is interpreted as the age 1 abundance in the following year $y+1$. <!--CH: can we add a sentence about how equations work if smolt production occurs in year 2 instaed of year 1?-->
+If the smolt production is calculated from the Ricker spawner-recruit relationship, effectively over the entire freshwater life stage: <!--CW: I am unsure of what we are trying to say with this sentence -->
 
 
 \begin{align}
@@ -382,9 +402,17 @@ where $\varepsilon^\textrm{SR}$ is an annual deviation. The density-independent 
   \phi &= \sum_a\left(\prod_{i=1}^{a-1}\exp(-M^\textrm{NOS}_i)(1-r_i)\right)\times r_a \times p^\textrm{female}_a \times \textrm{Fec}_a\\
   \tau &= \sum_a\left(\prod_{i=1}^{a-1}\exp(-M^\textrm{NOS}_i)(1-r_i)\right)\times r_a \times p^\textrm{female}_a
 \end{align}
-
+<!--CW: why are these equations not numbered? -->
 $\kappa$ is the productivity (returns/spawner), $\phi$ is the egg production per smolt at replacement over the lifetime of a brood year, and $\tau$ is the female spawner per smolt at replacement. 
 Salmon populations are typically modeled by a SRR that predicts the recruitment (returning adults) from the number of spawners. Parameters $\tau$ and $\phi$ allow conversion of a spawner-return SRR to an equivalent egg-juvenile SRR that predicts the returns/spawner specified in $\kappa$.
+
+<!--CW: Isn't kappa themaximum productivity (in terms of returns per spawner?)
+
+the definition of phi above is not making much sense, how can it be per smolt over a brood year? and what do we mean at replacement? Is it under equilibrium? 
+I tend to think of phi as the survivorship of a cohort times the egg production potential, so we could describe it as the egg production potential per smolt (analogous to the spawner per recruit) 
+
+
+-->
 
 Alternatively, the age-1 smolt production can be predicted from the Beverton-Holt spawner-recruit relationship as:
 
@@ -394,6 +422,8 @@ Alternatively, the age-1 smolt production can be predicted from the Beverton-Hol
 \end{align}
 
 where $\alpha = \kappa/\phi$ and $\beta = \alpha/{C_\textrm{egg-smolt}}$.
+
+<!-- CW: defineC_\textrm{egg-smolt}? -->
 
 _Parameterization 2: Juvenile production from stage-specific survival_
 
@@ -421,7 +451,7 @@ knitr::include_graphics(file.path("figures", "habitat.png"))
 
 _Stage 1: Pre-spawn mortality_
 
-Pre-spawn (ps) mortality can occur, where the surviving spawners $\widetilde{\textrm{NOS}}_y$ and $\widetilde{\textrm{HOS}}_y$ are:
+Pre-spawn (ps) mortality can occur, where the surviving spawners are given by $\widetilde{\textrm{NOS}}_y$ and $\widetilde{\textrm{HOS}}_y$. The Beverton and Holt folmulation is:
 
 \begin{align}
 \widetilde{\textrm{NOS}}_y &= \frac{P^\textrm{ps} \times 
@@ -439,7 +469,7 @@ The alternative hockey-stick formulation is
 \widetilde{\textrm{HOS}}_y &= \textrm{min}\left(P^\textrm{ps} \times \textrm{HOS}_y, C^\textrm{ps} \times \frac{\textrm{HOS}_y}{\textrm{NOS}_y + \textrm{HOS}_y}\right) (\#eq:HockeyStick2)
 \end{align}
 
-with similar parameterizations for subsequent life stages (not further described below). 
+ Similar parameterizations in implemented for subsequent life stages (not further described below). <!--CW:but then all the BH equations are below! Do we mean "hockey stick formulations implemented in the package but described below"?-->
 
 _Stage 2: Egg incubation mortality_
 
@@ -515,7 +545,7 @@ The hatchery egg production is
 
 where brood is subject to a survival term $s^\textrm{prespawn}$ prior to egg production.
 
-After the hatchery egg production is calculated, the production of yearlings and subyearlings is calculated to ensure the annual ratio is equal to the target ratio. To do so, the parameter $p^\textrm{egg,yearling}_y$ is solved subject to the following conditions:
+After the hatchery egg production is calculated, the production of yearlings and subyearlings is calculated to ensure the annual ratio is equal to the target ratio. To do so, the parameter $p^\textrm{egg,yearling}_y$ is solved subject to the following conditions: 
 
 \begin{align}
     \textrm{Egg}_\textrm{brood,y} &= \textrm{Egg}_\textrm{y}^\textrm{NOB} + \textrm{Egg}_\textrm{y}^\textrm{HOB} + \textrm{Egg}^\textrm{import}_y + \textrm{Egg}^\textrm{stray}_y (\#eq:Pyearling1)\\
