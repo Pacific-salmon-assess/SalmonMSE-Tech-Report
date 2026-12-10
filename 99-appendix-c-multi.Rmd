@@ -22,6 +22,7 @@ For recipient population $s'$, the number of strays age $a$ in year $y$ is the s
 where $\widetilde{E}^\textrm{HO}$ is the hatchery-origin escapement immediately after surviving the terminal fishery and $p^\textrm{stray}_{s,s'}$ is a $s \times s'$ square matrix with $\sum_{'s} p^\textrm{stray}_{s,s'} = 1$.
 Note when $s=s'$, $p^\textrm{stray}_{s',s'}$ is probability of not straying and is not used in Equation \@ref(eq:Stray).
 
+<!--CW: We used E for Eggs, Effort and now escapement  It is likely worth to get AI to check if we have other repeat symbols for different quantities-->
 The hatchery-origin escapement $E$ is the local return that survived the terminal fishery reduced by departing strays, plus incoming strays:
 
 \begin{equation}
@@ -47,7 +48,7 @@ From a specified harvest rate $u^\textrm{PT}_y$, the instantaneous fishing morta
 u^\textrm{PT}_y = \frac{\sum_a\sum_s(K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s})\times \textrm{AEQ}_{a,s}}{\sum_a\sum_s\left((K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s}) \times \textrm{AEQ}_{a,s} + (N^\textrm{juv,NO}_{y,a,s} + N^\textrm{juv,HO}_{y,a,s})\exp(-v^\textrm{PT}_{a,s} F^\textrm{PT}_y)\times r_{a,s})\right)}
 (\#eq:PTFMultiPop)
 \end{equation}
-
+<!--CW: parenthesis in the numerator, to indicate that the AEQ is inside the summation? -- May be overkill, but we do have the extra parenthesis onthe denominator -->
 where
 
 \begin{align}
