@@ -17,6 +17,7 @@ Fishing mortality on hatchery-origin fish is partitioned into two parts for kept
 where $\delta$ is the proportion of released fish that die, i.e., release mortality.
 
 $E$ is an index of fishing effort, also referred to as the encounter rate by the fishery, that links together $F^\textrm{kept,HO}$ and $F^\textrm{rel,NO}$.
+<!--CW: We did use E for eggs before, Shouldwe use something else here? J (because it is hook =)-->
 
 Natural-origin fish experience exclusively fishing mortality due to deaths from release:
 
