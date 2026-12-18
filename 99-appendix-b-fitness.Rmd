@@ -98,7 +98,7 @@ Effectively, $\bar{W}$ is a penalty term (between 0-1) that approaches zero when
 
 ## Fitness in mixed brood-year returns
 
-If a mixed-brood year return in year $y$ across several ages $a$ produces the juveniles of age 1 in year $y+1$, then the mean trait value in the progeny is calculated from a weighted average by parental brood year and age class fecundity:
+If a mixed brood-year return in year $y$ across several ages $a$ produces the juveniles of age 1 in year $y+1$, then the mean trait value in the progeny is calculated from a weighted average by parental brood year and age class fecundity:
 
 \begin{align}
   \bar{z}^\textrm{natural}_{y+1} = & \sum_a p^\textrm{NOS}_{y,a} \times \left(\bar{z}^\textrm{natural}_{y-a+1} + [\bar{z}^{\prime\textrm{natural}}_{y-a+1}(\theta^\textrm{natural}) - \bar{z}^\textrm{natural}_{y-a+1}] h^2\right) +\\
@@ -117,8 +117,8 @@ where
 \begin{align}
   p^\textrm{NOS}_{y,a} = \dfrac{\textrm{Fec}_a \times \textrm{NOS}_{y,a}}{\sum_a\textrm{Fec}_a(\textrm{NOS}_{y,a} + \gamma \times \textrm{HOS}_{y,a})} (\#eq:MixedpNOS)\\
   p^\textrm{HOSeff}_{y,a} = \dfrac{\textrm{Fec}_a \times \gamma \times \textrm{HOS}_{y,a}}{\sum_a\textrm{Fec}_a(\textrm{NOS}_{y,a} + \gamma \times \textrm{HOS}_{y,a})} (\#eq:MixedpHOSeff)\\
-  p^\textrm{NOB}_{y,a} = \dfrac{\textrm{Fec}^\textrm{brood}_a \times \textrm{NOB}_{y,a}}{\sum_a\textrm{Fec}^\textrm{brood}_a(\textrm{NOB}_{y,a} + \textrm{HOB}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}  (\#eq:MixedpNOB)\\
-  p^\textrm{HOB}_{y,a} = \dfrac{\textrm{Fec}^\textrm{brood}_a \times (\textrm{HOB}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}{\sum_a\textrm{Fec}^\textrm{brood}_a(\textrm{NOB}_{y,a} + \textrm{HOB}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}  (\#eq:MixedpHOB)\\
+  p^\textrm{NOB}_{y,a} = \dfrac{\textrm{Fec}^\textrm{brood}_a \times \textrm{NOB}_{y,a}}{\sum_a\textrm{Fec}^\textrm{brood}_a(\textrm{NOB}_{y,a} + \textrm{HOB}_{y,a} + \textrm{HOB}^\textrm{stray}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}  (\#eq:MixedpNOB)\\
+  p^\textrm{HOB}_{y,a} = \dfrac{\textrm{Fec}^\textrm{brood}_a \times (\textrm{HOB}_{y,a} + \textrm{HOB}^\textrm{stray}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}{\sum_a\textrm{Fec}^\textrm{brood}_a(\textrm{NOB}_{y,a} + \textrm{HOB}_{y,a} + \textrm{HOB}^\textrm{stray}_{y,a} + \textrm{Brood}^\textrm{import}_{y,a})}  (\#eq:MixedpHOB)\\
 \end{align}
 
 Effective proportions, i.e., weighting by age-class fecundity, accounts for older age classes that are more fecund and more likely to contribute to the production of the next cohort.
@@ -133,7 +133,7 @@ In the Ricker spawner-recruit function, $\alpha$ and $\beta$ are modified as:
 
 \begin{align}
   \textrm{Smolt}^\textrm{NOS}_{y+1} = \alpha'_{y+1} \times \textrm{Fry}^\textrm{NOS}_{y+1} \exp(-\beta'_{y+1}(\textrm{Fry}^\textrm{NOS}_{y+1} + \textrm{Fry}^\textrm{HOS}_{y+1})) (\#eq:SmoltProdFitnessRicker1)\\
-  \textrm{Smolt}^\textrm{HOS}_{y+1} = \alpha'_{y+1} \times \textrm{Fry}^\textrm{HOS}_{y+1} \exp(-\beta'_{y+1}(\textrm{Fry}^\textrm{NOS}_{y+1} + \textrm{Fry}^\textrm{HOS}_{y+1}) (\#eq:SmoltProdFitnessRicker2)
+  \textrm{Smolt}^\textrm{HOS}_{y+1} = \alpha'_{y+1} \times \textrm{Fry}^\textrm{HOS}_{y+1} \exp(-\beta'_{y+1}(\textrm{Fry}^\textrm{NOS}_{y+1} + \textrm{Fry}^\textrm{HOS}_{y+1})) (\#eq:SmoltProdFitnessRicker2)
 \end{align}
 
 where

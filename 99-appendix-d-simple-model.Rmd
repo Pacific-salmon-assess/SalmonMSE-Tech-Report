@@ -25,5 +25,4 @@ With the modifications in Steps 2--6, Equation \@ref(eq:SmoltProdRicker1) simpli
 
 Additionally, the egg production is the spawner abundance ($\textrm{Egg}^\textrm{NOS}_y = \textrm{NOS}_{y,A}$), the smolt production is equal to the return ($\textrm{Smolt}^\textrm{NOS}_{y+1} = R^\textrm{NO}_{y+A,A}$), and juvenile abundance is equal to the return ($N^\textrm{juv,NO}_{y+j,j} = R^\textrm{NO}_{y+A,A}$ for all $j = 1,\ldots,A$).
 
-<!--CH: consider addding the following....-->
-In some cases, fecundity and enroute mortality can be set to values other than 1, representing changes in population demographics [@STATON20211755].
+In some cases, fecundity and en-route survival can be set to values other than 1, representing changes in population demographics [@STATON20211755].

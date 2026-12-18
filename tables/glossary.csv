@@ -7,7 +7,7 @@ broodimport,\textrm{Brood}^\textrm{import},Realized imported fish used for brood
 capacity,C_\textrm{egg-smolt},Carrying capacity of smolts (Beverton-Holt spawner-recruit parameter),Input,Input,SOM@Bio@capacity
 capacity1prespawn,C^\textrm{ps},Capacity for density-dependent survival: pre-spawn mortality,Input,Input,SOM@Habitat@prespawn_capacity
 capacity2eggincubation,C^\textrm{inc},Capacity for density-dependent survival: egg incubation mortality,Input,Input,SOM@Habitat@egg_capacity
-capacity3fry,C^\textrm{egg-fry},Capacity for density-dependent survival: egg emergence to fry life stage,Input,Input,SOM@Habiat@fry_capacity
+capacity3fry,C^\textrm{egg-fry},Capacity for density-dependent survival: egg emergence to fry life stage,Input,Input,SOM@Habitat@fry_capacity
 capacity4smolt,C^\textrm{fry-smolt},Capacity for density-dependent survival: fry to smolt life stage,Input,Input,SOM@Habitat@smolt_capacity
 delta,\delta,Mortality from catch and release (proportion),Input,Input,SOM@Harvest@release_mort
 e,E,Escapement from marine fisheries,Output,Output,"SMSE@Escapement_NOS, SMSE@Escapement_HOS"
@@ -19,12 +19,12 @@ fecundity,\textrm{Fec},Fecundity of spawners (eggs per female),Input,Input,SOM@B
 fecunditybrood,\textrm{Fec}^\textrm{brood},Fecundity of broodtake (eggs per female),Input,Input,SOM@Hatchery@fec_brood
 fryhos,\textrm{Fry}^\textrm{HOS},Fry production by hatchery-origin spawners,Output,Output,SMSE@Fry_HOS
 frynos,\textrm{Fry}^\textrm{NOS},Fry production by natural-origin spawners,Output,Output,SMSE@Fry_NOS
-gamma,\gamma,Reduced reproductive success of HOS,Input,Input,SOM@Hatchery@gamma
+gamma,\gamma,Relative reproductive success of HOS,Input,Input,SOM@Hatchery@gamma
 h,h^2,Heritability of phenotypic traits,Fitness,Input,SOM@Hatchery@heritability
 hob,\textrm{HOB},Hatchery-origin brood,Output,Output,SMSE@HOB
 hobstray,\textrm{HOB}_\textrm{stray},Brood from strays,Output,Output,SMSE@HOB_stray
 hos,\textrm{HOS},Hatchery-origin spawners,Output,Output,SMSE@HOS
-hoseff,\textrm{HOS}_\textrm{eff},Hatchery-origin spawners (spawning output discounted),Output,Output,SMSE@HOSeff
+hoseff,\textrm{HOS}_\textrm{eff},Hatchery-origin spawners (spawning output discounted),Output,Output,SMSE@HOS_effective
 i,I,Implementation error in harvest,Input,Input,"SOM@Harvest@ImpErr_PT, SOM@Harvest@ImpErr_T"
 irc,\textrm{IRC},"In-river catch after brood, before spawning",Internal variable,Internal variable,N/A
 kappa,\kappa,"Productivity (maximum recruitment production rate), units of recruits per spawner",Input,Input,SOM@Bio@kappa
@@ -54,8 +54,8 @@ pircno,"p^\textrm{IRC,NO}","Proportion of natural-origin fish removed from spawn
 pmaxesc,p^\textrm{esc}_\textrm{max},Maximum proportion of total escapement (after en-route mortality) to use as brood,Input,Input,SOM@Hatchery@pmax_esc
 pni,\textrm{PNI},Proportionate natural influence,Output,Output,SMSE@PNI
 pnob,\textrm{pNOB},Realized proportion of brood that is natural-origin,Output,Output,SMSE@pNOB
-pnobmax,p^\textrm{NOB}_\textrm{max},Maximum allowable proportion of natural-origin escapement (after en-route mortality) used as brood,Input,Input,SOM@pmax_NOB
-pnobtarget,p^\textrm{NOB}_\textrm{target},Target proportion of brood that is natural-origin,Input,Input,SOM@ptarget_NOB
+pnobmax,p^\textrm{NOB}_\textrm{max},Maximum allowable proportion of natural-origin escapement (after en-route mortality) used as brood,Input,Input,SOM@Hatchery@pmax_NOB
+pnobtarget,p^\textrm{NOB}_\textrm{target},Target proportion of brood that is natural-origin,Input,Input,SOM@Hatchery@ptarget_NOB
 pprespawn,P^\textrm{ps},Productivity for density-dependent survival: pre-spawn mortality,Input,Input,SOM@Habitat@prespawn_prod
 pwild,p^\textrm{WILD},Proportion of wild spawners,Output,Output,SMSE@p_wild
 pyearling,p_\textrm{yearling},Proportion of hatchery releases as yearling (vs. subyearling),Internal variable,Internal variable,N/A
@@ -72,7 +72,7 @@ sprespawn,s_\textrm{prespawn},Survival of adult brood in hatchery,Input,Input,SO
 ssubyearling,s_\textrm{subyearling},Survival of hatchery eggs to subyearling life stage,Input,Input,SOM@Hatchery@s_egg_subyearling
 stray,\textrm{Stray},Strays of hatchery-origin fish,Input,Input,SOM@Hatchery@stray_external
 syearling,s_\textrm{yearling},Survival of hatchery eggs to yearling life stage,Input,Input,SOM@Hatchery@s_egg_smolt
-tau,\tau,"Per capita spawners at replacement, units of spawner per smolt",Input,Input,SOM@Bio@tau
+tau,\tau,"Per capita female spawners at replacement, units of spawner per smolt",Input,Input,SOM@Bio@tau
 theta,\theta,Optimal phenotypic value for natural and hatchery environments,Fitness,Input,SOM@Hatchery@theta
 theta2,\vartheta,Forecast error for harvest,Input,Input,"SOM@Harvest@ForeErr_PT, SOM@Harvest@ForeErr_T"
 u,u,Fishery harvest rate (kept catch),Input,Input,"SOM@Harvest@u_preterminal, SOM@Harvest@u_terminal"

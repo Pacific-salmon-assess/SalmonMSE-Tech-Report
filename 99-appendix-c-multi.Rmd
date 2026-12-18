@@ -15,23 +15,23 @@ First, multi-population models are used to evaluate hatchery production and stra
 For recipient population $s'$, the number of strays age $a$ in year $y$ is the sum of contributions from donor populations $s$:
 
 \begin{equation}
-\textrm{Stray}_{y,a,s'} = \sum_{s\neq s'}\widetilde{E}^\textrm{HO}_{y,a,s}\times p^\textrm{stray}_{s,s'}
+\textrm{Stray}_{y,a,s'} = \sum_{s\neq s'}E^\textrm{HO}_{y,a,s}\times p^\textrm{stray}_{s,s'}
 (\#eq:Stray)
 \end{equation}
 
-where $\widetilde{E}^\textrm{HO}$ is the hatchery-origin escapement immediately after surviving the terminal fishery and $p^\textrm{stray}_{s,s'}$ is a $s \times s'$ square matrix with $\sum_{'s} p^\textrm{stray}_{s,s'} = 1$.
-Note when $s=s'$, $p^\textrm{stray}_{s',s'}$ is probability of not straying and is not used in Equation \@ref(eq:Stray).
+where $E$ is the hatchery-origin escapement immediately after surviving the terminal fishery and $p^\textrm{stray}_{s,s'}$ is a $s \times s'$ square matrix with $\sum_{s'} p^\textrm{stray}_{s,s'} = 1$.
+When $s=s'$, $p^\textrm{stray}_{s',s'}$ is the probability of not straying and is not used in Equation \@ref(eq:Stray).
 
-<!--CW: We used E for Eggs, Effort and now escapement  It is likely worth to get AI to check if we have other repeat symbols for different quantities-->
-The hatchery-origin escapement $E$ is the local return that survived the terminal fishery reduced by departing strays, plus incoming strays:
+In a model with strays, the total hatchery-origin escapement ($\widetilde{E}$) is the sum of (1) the local return that survived the terminal fishery and did not stray, and (2) incoming strays:
 
 \begin{equation}
-E^\textrm{HO}_{y,a,s'} = \widetilde{E}^\textrm{HO}_{y,a,s'} \times p^\textrm{stray}_{s',s'} - \sum_{s\neq s'} \widetilde{E}^\textrm{HO}_{y,a,s}\times p^\textrm{stray}_{s,s'}
+\widetilde{E}^\textrm{HO}_{y,a,s'} = E^\textrm{HO}_{y,a,s'} \times p^\textrm{stray}_{s',s'} + \textrm{Stray}_{y,a,s'}
 (\#eq:MultiPopEscapement)
 \end{equation}
 
-Equation \@ref(eq:Stray) informs Equations \@ref(eq:BroodtakeImportStray), \@ref(eq:HOS1), \@ref(eq:HOS2) in the main text regarding hatchery-origin brood and hatchery-origin spawners.
-Equation \@ref(eq:MultiPopEscapement) updates Equation \@ref(eq:EscapementHO) in the main text regarding hatchery-origin escapement.
+In the main text, $\widetilde{E}$ is not used as local hatchery-origin fish and incoming strays are accounted separately.
+Equation \@ref(eq:Stray) is used in Equations \@ref(eq:BroodtakeImportStray), \@ref(eq:HOS1), \@ref(eq:HOS2) in the main text for calculating hatchery-origin brood and hatchery-origin spawners.
+In Equations \@ref(eq:HOB-avail) and \@ref(eq:HOB-avail2) of the main text, $E^\textrm{HO}$ is replaced by $E^\textrm{HO}_{y,a,s'} \times p^\textrm{stray}_{s',s'}$ to denote the reduction in local hatchery-origin escapement from departing strays.
 
 ## Multi-stock fisheries
 
@@ -45,7 +45,7 @@ Mixed-stock fisheries are possible for either the preterminal or terminal fisher
 From a specified harvest rate $u^\textrm{PT}_y$, the instantaneous fishing mortality rate $F^\textrm{PT}_y$ (related to fishing intensity of the preterminal fishery) is solved such that:
 
 \begin{equation}
-u^\textrm{PT}_y = \frac{\sum_a\sum_s(K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s})\times \textrm{AEQ}_{a,s}}{\sum_a\sum_s\left((K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s}) \times \textrm{AEQ}_{a,s} + (N^\textrm{juv,NO}_{y,a,s} + N^\textrm{juv,HO}_{y,a,s})\exp(-v^\textrm{PT}_{a,s} F^\textrm{PT}_y)\times r_{a,s})\right)}
+u^\textrm{PT}_y = \frac{\sum_a\sum_s(K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s})\times \textrm{AEQ}_{a,s}}{\sum_a\sum_s\left((K^\textrm{NO,PT}_{y,a,s} + K^\textrm{HO,PT}_{y,a,s}) \times \textrm{AEQ}_{a,s} + (N^\textrm{juv,NO}_{y,a,s} + N^\textrm{juv,HO}_{y,a,s})\exp(-v^\textrm{PT}_{a,s} F^\textrm{PT}_y)\times r_{a,s}\right)}
 (\#eq:PTFMultiPop)
 \end{equation}
 <!--CW: parenthesis in the numerator, to indicate that the AEQ is inside the summation? -- May be overkill, but we do have the extra parenthesis onthe denominator -->

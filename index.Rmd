@@ -59,15 +59,13 @@ french_isbn: "###"
 english_cat_no: "###"
 french_cat_no: "###"
 
-english_abstract: |
+abstract: |
   Here is the abstract text. It must not be more than 1/2 page (roughly 400 words).
 
   Start new paragraphs after a blank line and with 2 spaces indent.
   This is Brooke adding extra text as a test.
-
 french_abstract: |
   Placeholder for french abstract text.
-
 output:
  csasdown::techreport_docx:
    french: false
