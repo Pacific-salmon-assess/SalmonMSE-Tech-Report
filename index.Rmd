@@ -2,8 +2,8 @@
 english_title: |
   salmonMSE: management strategy evaluation for Pacific salmon for habitat, harvest, and hatchery management levers
 french_title: |
-  Un Bon Model: salmonMSE
-
+  salmonMSE : évaluation des stratégies de gestion du saumon du Pacifique aux leviers de gestion de l'habitat, de la pêche, et des écloseries
+  
 author: |
   Quang C. Huynh^1^,
   Carrie A. Holt^2^,
@@ -59,13 +59,17 @@ french_isbn: "###"
 english_cat_no: "###"
 french_cat_no: "###"
 
-abstract: |
-  Here is the abstract text. It must not be more than 1/2 page (roughly 400 words).
+english_abstract: |
+  Management of Pacific salmon requires weighing trade-offs among harvest, hatchery, and habitat actions, often with incomplete information. We describe salmonMSE, an R package for management strategy evaluation that simulates salmon populations and evaluates how management procedures perform against biological and harvest objectives.
 
-  Start new paragraphs after a blank line and with 2 spaces indent.
-  This is Brooke adding extra text as a test.
+  The operating model is age-structured and stochastic, and tracks natural-origin and hatchery-origin fish through their life cycle. Each annual time step includes preterminal and terminal fisheries, maturation, escapement, broodtake, in-river removals, spawning, and juvenile production. Freshwater survival can be modeled with a single spawner-recruit relationship or with a series of density-dependent relationships between life stages to explore habitat change and restoration scenarios. Harvest can be managed by target harvest rate, target catch, or a custom control rule, with forecast and implementation error. Hatchery options include release targets, broodtake rules, marking, with straying behaviour modeled in the system dynamics.
+
+  Outputs include catch, spawner abundance, and indicators of hatchery influence, such as proportionate natural influence (PNI) and the proportion of wild spawners. Performance measures can be summarized as probabilities of meeting management objectives.
+
+  This report documents the equations of the projection model in salmonMSE version 3.1.0 and links them to the package inputs, outputs, and functions. Appendices describe mark-selective fishing, fitness effects of hatchery production, multi-population models with straying and mixed-stock fisheries, and a simplified spawner-recruit configuration. The model can be applied across salmon species and populations, with complexity scaled to the life history and data available.
+  
 french_abstract: |
-  Placeholder for french abstract text.
+  La gestion du saumon du Pacifique...
 output:
  csasdown::techreport_docx:
    french: false
