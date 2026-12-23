@@ -28,7 +28,7 @@ We include the basic model structure in the main body of text and describe optio
 The equations are described in sequential order:
 
 1. Juvenile marine abundance in the beginning of the annual time step, followed by preterminal fishing
-2. Maturation and recruitment of the mature component of the population, followed by terminal fishing
+2. Recruitment of the mature component of the population, followed by terminal fishing
 3. Escapement from marine fisheries to the in-river return
 4. Broodtake for hatchery programs and further in-river removals, e.g., for in-river fisheries
 5. Spawner abundance and egg production

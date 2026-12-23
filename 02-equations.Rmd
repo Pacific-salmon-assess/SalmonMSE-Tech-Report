@@ -107,13 +107,13 @@ The juveniles of age $a$ in year $y$ advance to next age class $a+1$ in the next
  N^\textrm{juv,HO}_{y+1,a+1} &= N^\textrm{juv,HO}_{y,a}\exp\left(-[v^\textrm{PT}_aF^\textrm{PT}_y + M^\textrm{HO}_{y,a}]\right)(1 - r_{y,a}) (\#eq:JuvAbundHOnext)
 \end{align}
 
-## Recruitment and terminal fishery
+## Return and terminal fishery
 
-The recruitment $R$ is calculated from juvenile fish that survive preterminal harvest and subsequently mature:
-<!-- CW: Is this recruitment or return? Often they are the same (or collapsed to be the same), but in this age structure model I think this section shouldbe called Return and terminal fishery-->
+The return $R$ is calculated from juvenile fish that survive preterminal harvest and subsequently mature:
+
 \begin{align}
-  R^\textrm{NO}_{y,a} = N^\textrm{juv,NO}_{y,a}\exp(-v^\textrm{PT}_aF^\textrm{PT}_y)r_{y,a} (\#eq:RecruitmentNO)\\
-  R^\textrm{HO}_{y,a} = N^\textrm{juv,HO}_{y,a}\exp(-v^\textrm{PT}_aF^\textrm{PT}_y)r_{y,a} (\#eq:RecruitmentHO)
+  R^\textrm{NO}_{y,a} = N^\textrm{juv,NO}_{y,a}\exp(-v^\textrm{PT}_aF^\textrm{PT}_y)r_{y,a} (\#eq:ReturnNO)\\
+  R^\textrm{HO}_{y,a} = N^\textrm{juv,HO}_{y,a}\exp(-v^\textrm{PT}_aF^\textrm{PT}_y)r_{y,a} (\#eq:ReturnHO)
 \end{align}
 
 Assuming no mark-selective fishing, the retained catch of the terminal ($\textrm{T}$) fishery is:
@@ -453,7 +453,7 @@ where $\varepsilon^\textrm{SR}$ is an annual deviation. The density-independent 
 \end{align}
 
 $\kappa$ is the maximum productivity in units of returns/spawner, $\phi$ is the equilibrium egg production potential per smolt at replacement, and $\tau$ is the female spawner per smolt at replacement. 
-Salmon populations are typically modeled by a SRR that predicts the recruitment (returning adults) from the number of spawners. Parameters $\tau$ and $\phi$ allow conversion of a spawner-return SRR to an equivalent egg-juvenile SRR that predicts the returns/spawner specified in $\kappa$.
+Salmon populations are typically modeled by a SRR that predicts the recruitment from the number of spawners. Parameters $\tau$ and $\phi$ allow conversion of a spawner-recruit SRR to an equivalent egg-juvenile SRR that predicts the returns/spawner specified in $\kappa$.
 
 Alternatively, the age-1 smolt production can be predicted from the Beverton-Holt spawner-recruit relationship as:
 
