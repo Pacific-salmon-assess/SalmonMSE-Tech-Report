@@ -197,15 +197,15 @@ The user parameters reflect management intent of brood management, but the reali
 
 The target proportion of natural-origin fish in the broodstock ($p^\textrm{NOB}_\textrm{target}$) is intended to minimize genetic adaptation of the natural spawning population to the hatchery environment.
 Thus, it is generally desirable to maintain a high proportion of natural-origin in the brood.
-The target $p^\textrm{NOB}_\textrm{target}$ can be achieved if the mark rate is one (all hatchery-origin fish is marked and can be identified in the in-river return).
-Otherwise, $p^\textrm{NOB}_\textrm{target}$ is the target proportion of unmarked fish in the broodtake. Consequently, the realized $p^\textrm{NOB}$ is lower as some unmarked fish are hatchery-origin.
+The target $p^\textrm{NOB}_\textrm{target}$ can be achieved exactly if the mark rate is one (all hatchery-origin fish is marked and can be identified in the in-river return).
+Otherwise, $p^\textrm{NOB}_\textrm{target}$ is the target proportion of unmarked fish in the broodtake. Consequently, the realized $p^\textrm{NOB}$ is lower than $p^\textrm{NOB}_\textrm{target}$ as some unmarked fish are hatchery-origin.
 
 The second parameter is $p^\textrm{NOB}_\textrm{max}$, the maximum allowable proportion of the natural-origin return to be used as broodtake, and is designed to ensure natural spawning of natural-origin fish. 
 This value is never exceeded.
 
 From these user parameters, the broodtake (non-selective with respect to age) is back-calculated from target egg production based on brood fecundity and hatchery survival of broodstock (prior to egg production).
 
-Natural-origin brood is taken from state parameter $p^\textrm{broodtake,unmarked}$:
+Natural-origin brood is taken from state parameter $p^\textrm{broodtake,unmarked}$ <!--CH NEW: define this state parameter as a proportion of escapement used as NOB, correct?-->:
 
 \begin{equation}
 \textrm{NOB}_{y,a} = p^\textrm{broodtake,unmarked}_y \times E^\textrm{NO,avail}_{y,a} (\#eq:NOB)
@@ -221,10 +221,10 @@ where $E^\textrm{NO,avail}_{y,a}$ is a subset of the natural-origin escapement a
 
 After NOB is calculated, hatchery-origin brood is calculated from both $p^\textrm{broodtake,unmarked}$ and $p^\textrm{broodtake,marked}$ state variables. 
 Hatchery-origin fish are separated into unmarked and marked subsets based on the mark rate. 
-HOB could be taken in two ways, either:
+HOB could be taken in two ways, either:<!--CH NEW: can it be taken in both ways?-->
 
 1. From fish in passage to spawning grounds, similar to natural-origin brood, where HOB is:
-
+<!--CH NEW: numbering of these equations is not aligned with previous numbering-->
 \begin{align}
 \textrm{HOB}^\textrm{unmarked}_{y,a} &= p^\textrm{broodtake,unmarked}_y \times (1-m) \times E^\textrm{HO,avail}_{y,a} (\#eq:HOBunmarked)\\
 \textrm{HOB}^\textrm{marked}_{y,a} &= p^\textrm{broodtake,marked}_y \times m \times E^\textrm{HO,avail}_{y,a} (\#eq:HOBmarked)
@@ -237,7 +237,7 @@ E^\textrm{HO,avail}_{y,a} = E^\textrm{HO}_{y,a} \times s_\textrm{enroute} \times
 (\#eq:HOB-avail)
 \end{equation}
 
-2. From fish returning to the hatchery, e.g., through swim-in facilities or removal from spawning grounds:
+2. From fish returning to the hatchery, e.g., through swim-in facilities or removal from spawning grounds:<!--CH NEW: if these are all HO fish with no mention of mark rate, I'm not clear how they can be takedn from the spawning grounds-->
 
 Equations \@ref(eq:HOBunmarked) and \@ref(eq:HOBmarked) are used, but available escapement is defined as: 
 
@@ -309,7 +309,9 @@ m
 \end{equation}
 
 In contrast to Parameterization 1, the custom function allows the user to specify specific strategies, such as age-selective brood rules or a reduction of brood when certain conditions are met.
+<!--CH NEW: suggest changing this example to 33% (instead of 70%) which is more in line with SEP guidelines for PNI management. Recognizing we assumed much higher value 0.7 for a hatchery-production stock in Upper SoG.
 
+Could also add that this custom brood rule can be used in combination with target numbers of releases, where ptake is the maximum proportion removed from escapement, as is the case for Upper SoG Chinook examples-->
 An example brood function is demonstrated below where 70 percent of age 4 and 5 fish are taken as brood and is not selective regarding origin (for instance, because there is no marking):
 
 ```{r, eval=FALSE, echo=TRUE}
@@ -342,7 +344,7 @@ While this example function does not state a limit to the total brood numbers, t
 
 ## In-river removals
 <!--CH: remove s_enroute from this section-->
-After brood, further removals, e.g. as part of an in-river fishery or to manage natural spawning, are possible.
+After brood, further removals, e.g. as part of an in-river fishery or to manage natural spawning <!--CH NEW: or to allow for CWT sampling-->, are possible.
 The in-river catch (IRC) of natural-origin fish is:
 <!--CH: please mention in the code that p^IRC,NO is premove_NOS in the code, and p^IRC,HO is premove_HOS.-->
 
