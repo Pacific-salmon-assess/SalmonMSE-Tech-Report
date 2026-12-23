@@ -4,7 +4,8 @@
 
 salmonMSE has the capability for multi-population models, which concurrently project distinct biological units that spawn and reproduce separately. 
 
-There are currently two potential use cases for multi-population models to evaluate 
+There are currently two potential use cases for multi-population models to evaluate:
+
 1. Straying
 2. Mixed-stock fisheries
 
@@ -30,8 +31,8 @@ In a model with strays, the total hatchery-origin escapement ($\widetilde{E}$) i
 \end{equation}
 
 In the main text, $\widetilde{E}$ is not used as local hatchery-origin fish and incoming strays are accounted separately.
-Equation \@ref(eq:Stray) is used in Equations \@ref(eq:BroodtakeImportStray), \@ref(eq:HOS1), \@ref(eq:HOS2) in the main text for calculating hatchery-origin brood and hatchery-origin spawners.
-In Equations \@ref(eq:HOB-avail) and \@ref(eq:HOB-avail2) of the main text, $E^\textrm{HO}$ is replaced by $E^\textrm{HO}_{y,a,s'} \times p^\textrm{stray}_{s',s'}$ to denote the reduction in local hatchery-origin escapement from departing strays.
+Equation \@ref(eq:Stray) is used in Equations \@ref(eq:BroodtakeImportStray), \@ref(eq:IRC-stray), \@ref(eq:HOS1) in the main text for calculating hatchery-origin brood and hatchery-origin spawners.
+In Equation \@ref(eq:Escapement2HO) of the main text, $E^\textrm{HO}$ is replaced by $E^\textrm{HO}_{y,a,s'} \times p^\textrm{stray}_{s',s'}$ to denote the reduction in local hatchery-origin escapement from departing strays.
 
 ## Multi-stock fisheries
 

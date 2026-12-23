@@ -3,8 +3,8 @@
 # APPENDIX `r new_appendix()`. MARK-SELECTIVE FISHING {#app:msf}
 
 If the mark rate $m$ of hatchery fish is greater than zero, then mark-selective fishing can be implemented for either the preterminal fishery, terminal fishery, or both with no retention on natural-origin fish.
-The mark rate is a proxy for retention and the harvest rate $u^\textrm{harvest}$ corresponds to the kept catch of hatchery-origin fish.
-The exploitation rate $u^\textrm{exploit}$ is calculated from kept catch of hatchery-origin fish and dead releases of natural-origin fish.
+The mark rate is a proxy for retention and the harvest rate $u$ corresponds to the kept catch of hatchery-origin fish.
+The exploitation rate $U$ is calculated from kept catch of hatchery-origin fish and dead releases of natural-origin fish.
 Exploitation rates differ between hatchery-origin and natural-origin fish because there is no retention of the latter.
 
 Fishing mortality $F$ on hatchery-origin fish is partitioned into two parts for kept and released catch as:
@@ -25,10 +25,10 @@ Natural-origin fish experience exclusively fishing mortality due to deaths from 
 \end{align}
 
 Intuitively, fishing effort can increase in a mark-selective fishery compared to a non-selective fishery.
-For example, if the mark rate is 20 percent, then the fishing effort could be 5 times higher than in a non-selective fishery in order to attain the kept quota or bag limit.
+For example, if the mark rate is 20 percent, then the fishing effort could be 5 times as high as in a non-selective fishery to attain the kept quota or bag limit.
 Additional catch and release mortality then occurs for unmarked fish, according to $\delta$.
 
-The kept catch $K$ are
+The kept catch $K$ is
 
 \begin{align}
   K^\textrm{HO,PT}_{y,a} = \dfrac{F^\textrm{kept,HO,PT}_y}{F^\textrm{kept,HO,PT}_y + F^\textrm{rel,HO,PT}_y}\left(1 - \exp(-v^\textrm{PT}_a[F^\textrm{kept,HO,PT}_y + F^\textrm{rel,HO,PT}_y])\right)N^\textrm{juv,HO}_{y,a} (\#eq:KeptCatchMSFNO)\\
@@ -57,7 +57,7 @@ The exploitation rate for hatchery-origin fish is calculated from kept catch and
 
 \begin{align}
   U^\textrm{NO,PT}_y &= \frac{\sum_aD^\textrm{NO,PT}_{y,a}\times \textrm{AEQ}_a}{\sum_a(D^\textrm{NO,PT}_{y,a} \times \textrm{AEQ}_a + N^\textrm{juv,NO}_{y,a}\exp(-v^\textrm{PT}_a F^\textrm{rel,NO,PT}_y)\times r_a)} (\#eq:ExpRateMSFNOPT)\\
-  U^\textrm{HO,PT}_y &= \frac{\sum_a(D^\textrm{HO,PT}_{y,a} + K^\textrm{HO,PT}_{y,a})\times \textrm{AEQ}_a}{\sum_a((D^\textrm{HO,PT}_{y,a} + K^\textrm{HO,PT}_{y,a}) \times \textrm{AEQ}_a + N^\textrm{juv,HO}_{y,a}\exp(-v^\textrm{PT}_a [F^\textrm{kept,HO,PT} + F^\textrm{rel,HO,PT}]_y)\times r_a)}  (\#eq:ExpRateMSFHOPT)\\
+  U^\textrm{HO,PT}_y &= \frac{\sum_a(D^\textrm{HO,PT}_{y,a} + K^\textrm{HO,PT}_{y,a})\times \textrm{AEQ}_a}{\sum_a((D^\textrm{HO,PT}_{y,a} + K^\textrm{HO,PT}_{y,a}) \times \textrm{AEQ}_a + N^\textrm{juv,HO}_{y,a}\exp(-v^\textrm{PT}_a [F^\textrm{kept,HO,PT}_y + F^\textrm{rel,HO,PT}_y])\times r_a)}  (\#eq:ExpRateMSFHOPT)\\
   U^\textrm{NO,T}_y &= \frac{\sum_aD^\textrm{NO,T}_{y,a}}{\sum_a R^\textrm{NO}_{y,a}} (\#eq:ExpRateMSFNOT)\\
   U^\textrm{HO,T}_y &= \frac{\sum_a(D^\textrm{HO,T}_{y,a} + K^\textrm{HO,T}_{y,a})}{\sum_a R^\textrm{HO}_{y,a}}
  (\#eq:ExpRateMSFHOT)

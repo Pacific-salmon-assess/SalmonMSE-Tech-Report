@@ -18,7 +18,7 @@ To implement Equation \@ref(eq:SRR), the following parameters are specified:
 2. Set $M^\textrm{NO}_{y,a} = 0$ for all ages in equation \@ref(eq:JuvAbundNOnext)
 3. Set $r_{y,a} = 0$ for ages $a = 1,\ldots,A-1$ and $r_{y,a} = 1$ for $a=A$ in equation \@ref(eq:ReturnNO)
 4. Set $n^\textrm{yearling}_\textrm{target} = 0$ and $n^\textrm{subyearling}_\textrm{target} = 0$ in equation \@ref(eq:EggTarget)
-5. Set $s_\textrm{enroute} = 1$ in equation \@ref(eq:NOS)
+5. Set $s_\textrm{enroute} = 1$ in equation \@ref(eq:Escapement2NO)
 6. Set $p^\textrm{female}_a = 1$ and $\textrm{Fec}_{y,a} = 1$ in equation \@ref(eq:SpawnOutput1)
 
 With the modifications in Steps 2--6, Equation \@ref(eq:SmoltProdRicker1) simplifies to Equation \@ref(eq:SRR), where $\alpha = \kappa$ and $\beta = 1/S_\textrm{max}$ because $\phi=1$ and $\tau = 1$.

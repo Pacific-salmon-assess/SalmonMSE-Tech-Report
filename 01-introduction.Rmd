@@ -7,7 +7,7 @@ The goal of salmonMSE is to facilitate the implementation of management strategy
 salmonMSE is a generalizable tool applicable across salmon species and populations, and expands upon previous simulation tools such as samSim [@holt2020] and AHA [@hsrg2020].
 These tools project a simulated population over successive generations to obtain the long-term equilibrium properties of the state dynamics.
 To accommodate more complex life histories, salmonMSE is age-structured which is useful for salmon that usually have returns comprising multiple brood-years.
-salmonMSE can also explicitly models juvenile mortality in freshwater and marine life stage, where this information is available.
+salmonMSE can also explicitly model juvenile mortality in freshwater and marine life stages, where this information is available.
 Importantly, salmonMSE was developed to comprehensively support evaluation of harvest policies, hatchery enhancement programs, and changes in early freshwater survival, e.g., due to habitat modifications, simultaneously.
 Finally, stochasticity can be incorporated in many aspects of the model to evaluate outcomes across uncertain parameters.
 
@@ -37,7 +37,7 @@ The equations are described in sequential order:
 
 However, the equations are structured from the beginning to end of the annual time step to describe the population dynamics across multiple cohorts simultaneously.
 Typically, salmon population models start with spawner abundance in Step 5. 
-Nonetheless, it is possible to initialize the model starting in Step 3 from the escapement step, which represent spawner abundance if there is no in-river management, i.e., only marine harvest levers are evaluated. 
+Nonetheless, it is possible to initialize the model starting in Step 3 from the escapement step, which represents spawner abundance if there is no in-river management, i.e., only marine harvest levers are evaluated. 
 
 A glossary of important state variables is provided in Table \@ref(tab:glossary). 
 
@@ -52,7 +52,7 @@ Appendix \@ref(app:simple-model) describes the biological parameters needed for 
 # MODEL OVERVIEW
 
 The equations are presented for salmonMSE version 3.1.0.
-The corresponding R code is available on Github at [https://github.com/Blue-Matter/salmonMSE](https://github.com/Blue-Matter/salmonMSE).
+The corresponding R code is available on GitHub at [https://github.com/Blue-Matter/salmonMSE](https://github.com/Blue-Matter/salmonMSE).
 `salmonMSE()` is the user-facing function that executes the projection and calls internal functions that implement different components of the simulation (Table \@ref(tab:equation-table)).
 
 The projection tool uses an operating model to simulate population trajectories and outcomes of management procedures, while incorporating feedback between the two at each time step (Figure \@ref(fig:overview)). 
@@ -184,4 +184,4 @@ flextable(table_func) |>
   width(j = 1:2, width = 3)
 ```
 
-
+\newpage

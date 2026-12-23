@@ -171,8 +171,7 @@ If stage-specific relationships are modeled, then the egg and fry fitness losses
 In the marine life stage, the increase in natural mortality is:
 
 \begin{equation}
-  M^{'\textrm{NO}}_{y,a} = -\log\left(\exp(-M^\textrm{base,NO}_{y,a}) \times (\bar{W}^\textrm{nat.}_{y-a})^{\ell_\textrm{juv}}\right)
-  (\#eq:MarineMortIncrease)
+  M^{'\textrm{NO}}_{y,a} = -\log\left(\exp(-M^\textrm{base,NO}_{y,a}) \times (\bar{W}^\textrm{nat.}_{y-a})^{\ell_\textrm{juv}}\right) (\#eq:MarineMortIncrease)
 \end{equation}
 
 In the marine environment, natural survival is reduced proportional to the fitness loss term and modeled as a cohort effect.
